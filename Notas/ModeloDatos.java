@@ -1,6 +1,12 @@
+import java.util.HashMap;
+
 class ModeloDatos {
 
-    private HashMap<String, Estudiante> mapa = new HashMap<>();
+    private HashMap<String, Estudiante> mapa;
+
+    public ModeloDatos() {
+        mapa = new HashMap<String, Estudiante>();
+    }
 
     public void registrar(Estudiante est) {
         mapa.put(est.getDocumento(), est);
@@ -11,10 +17,12 @@ class ModeloDatos {
     }
 
     public String eliminar(String documento) {
+
         if (mapa.containsKey(documento)) {
             mapa.remove(documento);
             return "Eliminado correctamente";
         }
+
         return "No existe";
     }
 
@@ -23,6 +31,7 @@ class ModeloDatos {
         String lista = "LISTA ESTUDIANTES\n\n";
 
         for (Estudiante e : mapa.values()) {
+
             lista += "Documento: " + e.getDocumento() + "\n";
             lista += "Nombre: " + e.getNombre() + "\n";
             lista += "Materia: " + e.getMateria() + "\n";
